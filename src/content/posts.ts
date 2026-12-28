@@ -28,6 +28,7 @@ export const posts: Post[] = [
     author: 'NL Partner Studio',
     tags: ['Impianto'],
     placeholder: true,
+    draft: true,
     body: `Questo testo esiste per far vedere come viene impaginato un articolo: titoli, paragrafi, elenchi e citazioni. Non è un contenuto pubblicabile e va sostituito.
 
 ## Come si scrive un articolo

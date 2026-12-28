@@ -8,10 +8,12 @@ import { ContactChat } from '@/components/studio/ContactChat';
 import { Markdown } from '@/components/studio/Markdown';
 import { findPost, formatDate, sortedPosts } from '@/content/posts';
 import { readingMinutes } from '@/content/markdown';
+import { useNoIndex } from '@/hooks/use-noindex';
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? findPost(slug) : undefined;
+  useNoIndex(!post);
 
   useEffect(() => {
     if (!post) return;

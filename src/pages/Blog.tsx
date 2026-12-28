@@ -7,9 +7,11 @@ import { AmbientBackground, GlassFilter, openChat } from '@/components/studio/Pr
 import { ContactChat } from '@/components/studio/ContactChat';
 import { formatDate, sortedPosts } from '@/content/posts';
 import { readingMinutes } from '@/content/markdown';
+import { useNoIndex } from '@/hooks/use-noindex';
 
 export default function Blog() {
   const posts = sortedPosts();
+  useNoIndex(posts.length === 0);
 
   useEffect(() => {
     document.title = 'Corporate Blog | NL Partner Studio';
