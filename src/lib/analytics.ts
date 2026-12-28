@@ -46,6 +46,19 @@ export function aiSource(url: string, referrer: string): string | null {
   return null;
 }
 
+/**
+ * GA legge la campagna dall'indirizzo al primo invio. Se la persona ha cambiato
+ * pagina prima di accettare, gli utm di arrivo si sono persi: li rimettiamo.
+ */
+function restoreCampaign() {
+  const current = new URL(window.location.href);
+  new URL(landing.url).searchParams.forEach((value, key) => {
+    if (key.startsWith('utm_') && !current.searchParams.has(key)) current.searchParams.set(key, value);
+  });
+  // history.state va conservato: lo usa react-router.
+  if (current.href !== window.location.href) window.history.replaceState(window.history.state, '', current);
+}
+
 export function readChoice(): Choice | null {
   try {
     const saved = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? 'null');
@@ -76,6 +89,7 @@ function start() {
   win[`ga-disable-${GA_ID}`] = false;
   if (started) return;
   started = true;
+  restoreCampaign();
 
   const dataLayer = (win.dataLayer = win.dataLayer ?? []);
   // gtag.js riconosce solo l'oggetto `arguments`, non un array.
@@ -91,21 +105,15 @@ function start() {
     ad_personalization: 'denied',
   });
   gtag('js', new Date());
+  // Le visualizzazioni di pagina le invia GA: la prima al caricamento, i cambi pagina
+  // con la "misurazione avanzata" (cronologia del browser). Inviarle anche da qui
+  // le raddoppierebbe.
   gtag('config', GA_ID, {
-    send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
-
-  // La prima visualizzazione è sempre la pagina di arrivo, con la sua provenienza.
-  // I cambi pagina successivi li registra la "misurazione avanzata" di GA4
-  // (eventi della cronologia del browser): inviarli anche da qui li raddoppierebbe.
-  gtag('event', 'page_view', { page_location: landing.url, page_referrer: landing.referrer });
   const source = aiSource(landing.url, landing.referrer);
-  if (source) gtag('event', 'ai_referral', { ai_source: source, page_location: landing.url, page_referrer: landing.referrer });
-  if (window.location.href !== landing.url) {
-    gtag('event', 'page_view', { page_location: window.location.href, page_referrer: landing.url });
-  }
+  if (source) gtag('event', 'ai_referral', { ai_source: source });
 
   const script = document.createElement('script');
   script.async = true;

@@ -42,7 +42,8 @@ describe('Consenso GA4', () => {
     expect(googleScripts()).toHaveLength(1);
     expect(calls().find(c => c[0] === 'consent')?.[2]).toEqual({ analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     expect(calls().find(c => c[0] === 'config')?.[2]).toMatchObject({ allow_google_signals: false, allow_ad_personalization_signals: false });
-    expect(events('page_view')).toHaveLength(1);
+    // La pagina corrente la invia GA: un page_view manuale la raddoppierebbe.
+    expect(events('page_view')).toHaveLength(0);
     expect((await load()).readChoice()).toBe('granted');
   });
 
@@ -58,17 +59,15 @@ describe('Consenso GA4', () => {
 });
 
 describe('Provenienza AI', () => {
-  it('conserva referrer e utm anche se il consenso arriva dopo un cambio pagina', async () => {
+  it('conserva la provenienza anche se il consenso arriva dopo un cambio pagina', async () => {
     setReferrer('https://chatgpt.com/');
     window.history.replaceState({}, '', '/?utm_source=chatgpt.com');
     const ga = await load();
     ga.initAnalytics();
     window.history.pushState({}, '', '/blog');
     ga.choose('granted');
-    const views = events('page_view') as { page_location: string; page_referrer: string }[];
-    expect(views[0].page_location).toContain('/?utm_source=chatgpt.com');
-    expect(views[0].page_referrer).toBe('https://chatgpt.com/');
-    expect(views[1].page_location).toMatch(/\/blog$/);
+    expect(window.location.pathname + window.location.search).toBe('/blog?utm_source=chatgpt.com');
+    expect(events('page_view')).toHaveLength(0);
     expect(events('ai_referral')).toEqual([expect.objectContaining({ ai_source: 'chatgpt' })]);
   });
 
