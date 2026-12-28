@@ -1,20 +1,62 @@
-# NL Partner Studio - Robots.txt
-# https://partnerstudio-reboot.lovable.app
+# NL Partner Studio - robots.txt
+# https://nlpartnerstudio.it
+#
+# Accesso aperto ai motori di ricerca e ai crawler dei motori generativi:
+# vogliamo essere letti e citati da ChatGPT, Claude, Perplexity, Gemini e Copilot.
 
+# Ricerca classica
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
+# OpenAI: ricerca in ChatGPT, navigazione su richiesta dell'utente, addestramento
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# Anthropic
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google Gemini e AI Overviews (controllo d'uso, non un crawler separato)
+User-agent: Google-Extended
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+
+# Social
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://partnerstudio-reboot.lovable.app/sitemap.xml
+Sitemap: https://nlpartnerstudio.it/sitemap.xml
