@@ -5,14 +5,16 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
 import { AmbientBackground, GlassFilter, openChat } from '@/components/studio/Primitives';
 import { ContactChat } from '@/components/studio/ContactChat';
-import { CookiePreferences } from '@/components/studio/CookieConsent';
+import { LegalLinks } from '@/components/studio/CookieConsent';
 import { Markdown } from '@/components/studio/Markdown';
 import { findPost, formatDate, sortedPosts } from '@/content/posts';
 import { readingMinutes } from '@/content/markdown';
+import { useNoIndex } from '@/hooks/use-noindex';
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? findPost(slug) : undefined;
+  useNoIndex(!post);
 
   useEffect(() => {
     if (!post) return;
@@ -68,7 +70,7 @@ export default function BlogPost() {
           </Link>
         </li>)}</ul>
       </section>}
-      <p className="blog-legal"><CookiePreferences/></p>
+      <p className="blog-legal"><LegalLinks/></p>
     </main>
     <ContactChat ready/>
   </div>;

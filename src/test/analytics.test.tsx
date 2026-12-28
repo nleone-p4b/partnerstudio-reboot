@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const GA = 'G-KW543QH0PK';
@@ -87,7 +88,9 @@ describe('Provenienza AI', () => {
 it('il banner sparisce dopo la scelta e si riapre da Preferenze cookie', async () => {
   vi.resetModules();
   const { CookieConsent, CookiePreferences } = await import('../components/studio/CookieConsent');
-  render(<><CookieConsent/><CookiePreferences/></>);
+  render(<MemoryRouter><CookieConsent/><CookiePreferences/></MemoryRouter>);
+  expect(screen.getByRole('link', { name: 'Cookie policy' })).toHaveAttribute('href', '/cookie');
+  expect(screen.getByRole('link', { name: 'Informativa privacy' })).toHaveAttribute('href', '/privacy');
   fireEvent.click(screen.getByRole('button', { name: 'Rifiuta' }));
   expect(screen.queryByRole('button', { name: 'Accetta' })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Preferenze cookie' }));

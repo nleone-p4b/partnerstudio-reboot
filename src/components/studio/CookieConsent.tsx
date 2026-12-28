@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { choose, initAnalytics, onChoiceElsewhere, type Choice } from '@/lib/analytics';
 
 const OPEN_EVENT = 'studio:open-cookies';
@@ -28,6 +29,7 @@ export function CookieConsent() {
   return <section ref={panel} tabIndex={-1} className="cookie-consent" aria-labelledby="cookie-title">
     <h2 id="cookie-title">Cookie statistici</h2>
     <p>Con il tuo consenso usiamo Google Analytics per capire quante persone visitano il sito e da dove arrivano. Nessun cookie pubblicitario. Puoi cambiare idea da «Preferenze cookie».</p>
+    <p><Link to="/cookie">Cookie policy</Link> · <Link to="/privacy">Informativa privacy</Link></p>
     {choice && <p>Scelta attuale: <strong>{choice === 'granted' ? 'accettati' : 'rifiutati'}</strong>.</p>}
     <div className="cookie-actions">
       <button type="button" onClick={() => pick('denied')}>Rifiuta</button>
@@ -38,4 +40,8 @@ export function CookieConsent() {
 
 export function CookiePreferences() {
   return <button type="button" className="cookie-link" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>Preferenze cookie</button>;
+}
+
+export function LegalLinks() {
+  return <><Link to="/privacy">Privacy</Link> · <Link to="/cookie">Cookie</Link> · <CookiePreferences/></>;
 }

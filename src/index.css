@@ -190,6 +190,8 @@
 .cookie-actions button { min-height:44px; border-radius:999px; border:1px solid var(--ink); background:var(--ink); color:var(--white); font:600 14px var(--font-body); cursor:pointer; }
 .cookie-actions button:focus-visible, .cookie-link:focus-visible { outline:2px solid var(--brand-gold); outline-offset:2px; }
 .cookie-link { padding:0; border:0; background:none; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+.hero-legal a, .blog-legal a, .cookie-consent a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.legal-draft { margin:28px 0 0; padding:14px 18px; border-radius:14px; border:1px solid var(--brand-gold); background:rgba(184,134,47,.12); font-size:14px; line-height:1.6; color:var(--ink); }
 .blog-legal { margin-top:40px; font-size:12px; color:var(--secondary-text); }
 
 /* ---------- Chat ---------- */
