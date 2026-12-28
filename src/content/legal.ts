@@ -1,7 +1,7 @@
 // BOZZE di informativa privacy e cookie. Descrivono solo ciò che il codice fa
 // davvero: se cambi analytics.ts, ContactChat.tsx o send-contact-email, aggiorna
-// anche qui. I dati non noti sono segnaposto **[DA COMPLETARE: ...]**: finché ne
-// resta uno, la pagina mostra l'avviso di bozza ed è noindex.
+// anche qui. I dati non noti sono segnaposto **[DA COMPLETARE: ...]**, quelli
+// proposti ma non confermati **[DA CONFERMARE: ...]**: finché ne resta uno, la pagina mostra l'avviso di bozza ed è noindex.
 import { GA_ID } from '@/lib/analytics';
 
 export type LegalPage = { title: string; intro: string; body: string };
@@ -13,9 +13,9 @@ export const privacy: LegalPage = {
 
 ## Titolare del trattamento
 
-- Nome legale e tipo di soggetto: **[DA COMPLETARE: nome o ragione sociale del titolare e forma giuridica]**
-- Sede: **[DA COMPLETARE: indirizzo completo della sede o del domicilio fiscale]**
-- P.IVA: 04886240615, già pubblicata sul sito. **[DA COMPLETARE: conferma che questa P.IVA è del titolare]**
+- Titolare proposto: TRAVELZ GEN DI LEONE NICOLA **[DA CONFERMARE: NL Partner Studio è un brand della ditta individuale Travelz Gen di Leone Nicola?]**
+- Sede: Via Elpidio Jenco 19, 81100 Caserta **[DA CONFERMARE: sede del titolare da indicare nell'informativa]**
+- P.IVA: 04886240615
 - Codice fiscale: **[DA COMPLETARE: codice fiscale, se diverso dalla P.IVA e da pubblicare]**
 - Contatto privacy: info@nlpartnerstudio.it **[DA COMPLETARE: conferma che la casella esiste ed è letta, oppure altro indirizzo]**
 
@@ -112,4 +112,4 @@ Il carattere Montserrat è ospitato nel sito: per mostrarlo non viene contattato
 Titolare, contatto e diritti sono indicati nell'Informativa privacy.`,
 };
 
-export const placeholders = (page: LegalPage) => page.body.match(/\[DA COMPLETARE: [^\]]+\]/g) ?? [];
+export const placeholders = (page: LegalPage) => page.body.match(/\[DA (?:COMPLETARE|CONFERMARE): [^\]]+\]/g) ?? [];

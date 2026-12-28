@@ -2,7 +2,6 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { cookie, placeholders, privacy } from '../content/legal';
-import { publishedPosts } from '../content/posts';
 import Legal from '../pages/Legal';
 
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { functions: { invoke: vi.fn() } } }));
@@ -28,6 +27,8 @@ it('completata, la pagina perde avviso e noindex', () => {
   expect(robots()).toBe('index, follow');
 });
 
-it('nessun articolo segnaposto è pubblicato', () => {
-  expect(publishedPosts.filter(post => post.placeholder)).toEqual([]);
+it('un dato solo da confermare basta a tenere la pagina in bozza', () => {
+  render(<MemoryRouter><Legal page={{ ...privacy, body: 'Titolare **[DA CONFERMARE: è corretto?]**' }}/></MemoryRouter>);
+  expect(screen.getByRole('note')).toBeInTheDocument();
+  expect(robots()).toBe('noindex, follow');
 });

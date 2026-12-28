@@ -26,7 +26,7 @@ export default function Legal({ page }: { page: LegalPage }) {
           <h1>{page.title}</h1>
           <p>{page.intro}</p>
         </header>
-        {draft && <p className="legal-draft" role="note"><strong>Bozza, non ancora valida.</strong> Le voci [DA COMPLETARE] vanno compilate e il testo va verificato prima della pubblicazione.</p>}
+        {draft && <p className="legal-draft" role="note"><strong>Bozza, non ancora valida.</strong> Le voci [DA COMPLETARE] e [DA CONFERMARE] vanno risolte e il testo va verificato prima della pubblicazione.</p>}
         <Markdown source={page.body}/>
       </article>
       <p className="blog-legal"><LegalLinks/></p>
