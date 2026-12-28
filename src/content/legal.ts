@@ -13,7 +13,7 @@ export const privacy: LegalPage = {
 
 ## Titolare del trattamento
 
-- Titolare proposto: TRAVELZ GEN DI LEONE NICOLA **[DA CONFERMARE: NL Partner Studio è un brand della ditta individuale Travelz Gen di Leone Nicola?]**
+- Titolare: TRAVELZ GEN DI LEONE NICOLA, ditta individuale. NL Partner Studio è un suo brand.
 - Sede: Via Elpidio Jenco 19, 81100 Caserta **[DA CONFERMARE: sede del titolare da indicare nell'informativa]**
 - P.IVA: 04886240615
 - Codice fiscale: **[DA COMPLETARE: codice fiscale, se diverso dalla P.IVA e da pubblicare]**
