@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/Header';
 import { AmbientBackground, GlassFilter, openChat } from '@/components/studio/Primitives';
 import { ContactChat } from '@/components/studio/ContactChat';
+import { LegalLinks } from '@/components/studio/CookieConsent';
 import { formatDate, sortedPosts } from '@/content/posts';
 import { readingMinutes } from '@/content/markdown';
 import { useNoIndex } from '@/hooks/use-noindex';
@@ -47,6 +48,7 @@ export default function Blog() {
         <h2>Hai un progetto che somiglia a questi temi?</h2>
         <Button className="studio-button" onClick={openChat}>Parliamone <ArrowUpRight/></Button>
       </section>
+      <p className="blog-legal"><LegalLinks/></p>
     </main>
     <ContactChat ready/>
   </div>;

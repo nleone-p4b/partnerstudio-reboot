@@ -6,3 +6,4 @@
 - Chi Siamo, Servizi and Partnership live in navbar dialogs instead of page sections; the three sector spheres expand into an overlay card carrying each sector's services.
 - The sphere constellation belongs to the hero and expands only one sector at a time; physics containment is enforced by a separately tested pose clamp and pills keep a fixed angle so they stack instead of overlapping.
 - Dialog content must not use the liquid-glass class: it sets position:relative and wins over Tailwind's fixed utility.
+- Google Analytics loads only after opt-in through src/lib/analytics.ts; no resource may be requested from Google before consent, so fonts are self-hosted.
